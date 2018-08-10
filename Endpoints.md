@@ -2,6 +2,7 @@
 
 * [ip/single route](#ipsingle-route)
 * [ip/list route](#iplist-endpoint)
+* [ip/stats route](#ipstats-endpoint)
 
 # ip/single route
 This is an API route that is designed to take a POST request from the user in a JSON request structured that only contains a single IP that looks like
