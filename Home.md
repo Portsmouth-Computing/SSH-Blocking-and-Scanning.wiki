@@ -1,4 +1,4 @@
-# Welcome to the SSH-Blocking-and-Scanning wiki!
+# SSH-Blocking-and-Scanning wiki
 This a project that was born out of necessity to combat port scanning and forced entry attempts on VMs.
 We would have our auth.log's filled with spammed attempts ranging from trying to use the default username and password usernames such as docker and pi or spamming the user root with passwords trying to gain entry.
 After the initial amusement wore off, it got a bit tedious and annoying.
