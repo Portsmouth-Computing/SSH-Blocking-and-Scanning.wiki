@@ -80,6 +80,10 @@ You can also request multiple countries in one command using
 ```
 ip/stats?country=US&country=FR
 ```
+or
+```
+ip/stats?country=US+FR
+```
 Which will return a JSON structured like
 ```json
 {"United States": 180, "France": 81}
