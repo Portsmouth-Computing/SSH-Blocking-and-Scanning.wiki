@@ -62,9 +62,27 @@ The "amount_checked" part of the JSON is simply a count (including that request'
 # ip/stats Endpoint
 
 This GET based endpoint is based around getting statistics from the database.
-If you send a simple GET request to this endpoint you will get a JSON structued like
+If you send a simple GET request to this endpoint you will get a JSON structured like
 ```json
 {"United Kingdom": 1,
 "United States": 1}
 ```
-The names are the ISO2 translated versions of what is stored in the database. For that reason GB is United Kingdrom and not UK.
+The names are the ISO2 translated versions of what is stored in the database. For that reason, GB is United Kingdom and not the UK.
+
+If you use arguments in the URL such as 
+```
+ip/stats?country=US
+```
+Then you will get returned a JSON structured like
+```json
+{"United States": 180}
+```
+The name is the ISO2 translated equivalent of what you sent in the argument with the number of IPs that come from that IP stated after.
+You can also request multiple countries in one command using
+```
+ip/stats?country=US&country=FR
+```
+Which will return a JSON structured like
+```json
+{"United States": 180, "France": 81}
+```
