@@ -29,14 +29,15 @@ This is an API route that is designed to take a POST request from the user in a 
 and you will get a similar response back with the JSON being structured like
 ```json
 {"ip_list": [
-{"ip": "127.0.0.1", 
-"country": "??",
-"last_updated": 0,
-"amount_checked": 0},
-{"ip": "0.0.0.0", 
-"country": "??",
-"last_updated": 0,
-"amount_checked": 0}]
+    {"ip": "127.0.0.1",
+    "country": "??",
+    "last_updated": 0,
+    "amount_checked": 0},
+    {"ip": "0.0.0.0", 
+    "country": "??",
+    "last_updated": 0,
+    "amount_checked": 0}
+]
 ```
 
 Where the layout is described [here](#ip-data-structure)
