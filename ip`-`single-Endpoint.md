@@ -22,3 +22,5 @@ The "last_updated" part of the JSON is the EPOCH time of when that data was last
 > 30.42 * 86400 = 2628288
 
 The "amount_checked" part of the JSON is simply a count (including that request's) of the amount of time that IP has been queried.
+
+# Test endpoint
