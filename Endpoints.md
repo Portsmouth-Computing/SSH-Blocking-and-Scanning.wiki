@@ -1,3 +1,7 @@
+# Endpoint list
+
+[ip/single route](#the-ipsingle-route)
+
 # The /ip/single route
 This is an API route that is designed to take a POST request from the user in a JSON request structured like
 ```json
