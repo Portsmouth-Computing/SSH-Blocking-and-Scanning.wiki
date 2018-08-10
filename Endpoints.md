@@ -33,6 +33,7 @@ and you will get a similar response back with the JSON being structured like
     "country": "??",
     "last_updated": 0,
     "amount_checked": 0},
+
     {"ip": "0.0.0.0", 
     "country": "??",
     "last_updated": 0,
