@@ -2,7 +2,7 @@
 
 [ip/single route](#the-ipsingle-route)
 
-# The /ip/single route
+# ip/single route
 This is an API route that is designed to take a POST request from the user in a JSON request structured like
 ```json
 {"ip": "127.0.0.1"}
@@ -27,4 +27,4 @@ The "last_updated" part of the JSON is the EPOCH time of when that data was last
 
 The "amount_checked" part of the JSON is simply a count (including that request's) of the amount of time that IP has been queried.
 
-# Test endpoint
+# ip/list Endpoint
