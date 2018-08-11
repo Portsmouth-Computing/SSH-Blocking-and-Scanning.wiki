@@ -6,7 +6,7 @@
 * [ip data structure](#ip-data-structure)
 
 # ip/single route
-This is an API route that is designed to take a POST request from the user in a JSON request structured that only contains a single IP that looks like
+This is an API route that is designed to take a GET request from the user in a JSON request structured that only contains a single IP that looks like
 ```json
 {"ip": "127.0.0.1"}
 ```
@@ -22,7 +22,7 @@ Where the layout is described [here](#ip-data-structure)
 
 # ip/list Endpoint
 
-This is an API route that is designed to take a POST request from the user in a JSON request that contains a list structured like
+This is an API route that is designed to take a GET request from the user in a JSON request that contains a list structured like
 ```json
 {"ip_list": ["127.0.0.1", "0.0.0.0"]}
 ```
@@ -44,7 +44,7 @@ and you will get a similar response back with the JSON being structured like
 Where the layout is described [here](#ip-data-structure)
 
 # ip data structure
-The "ip" part of the JSON is going to be the IP that you submitted in the POST request
+The "ip" part of the JSON is going to be the IP that you submitted in the GET request
 
 The "country" part of the JSON is the 2 digit country code which follows the ISO2 standard which can be found described [here](https://www.nationsonline.org/oneworld/country_code_list.htm) or from the JSON I use found [here](http://country.io/names.json)
 
