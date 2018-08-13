@@ -79,7 +79,7 @@ and you will get a similar response back with the JSON being structured like
              "reverse_pointer": "0.0.0.0.in-addr.arpa",
              "unspecified": true,
              "version": 4},
- "127.0.0.1": {'city": "??",
+ "127.0.0.1": {"city": "??",
                "country": "??",
                "country_code": "??",
                "global": false,
