@@ -1,7 +1,7 @@
 # Endpoint list
 
 * [ip/single route](#ipsingle-route)
-* [ip/stats route](#ipstats-endpoint)
+* [/stats route](#stats-endpoint)
 * [ip data structure](#ip-data-structure)
 
 # ip/info route
@@ -11,16 +11,16 @@ This is an API route that is designed to take a GET request from the user in a J
 
 In the case of a single IP address the format looks either like this in the case of a JSON body request made using python's [request](http://docs.python-requests.org/en/master/) library
 ```python
-requests.get("https://api.oceanlord.me/ip/info", json={"ip": "127.0.0.1"})
+requests.get("http://localhost/ip/info", json={"ip": "127.0.0.1"})
 ```
 OR
 This in the case of using URL arguments
 ```python
-requests.get("https://api.oceanlord.me/ip/info", params={"ip": "127.0.0.1"})
+requests.get("http://localhost/ip/info", params={"ip": "127.0.0.1"})
 ```
 which is the same as
 ```python
-requests.get("https://api.oceanlord.me/ip/info?ip=127.0.0.1")
+requests.get("http://localhost/ip/info?ip=127.0.0.1")
 ```
 
 and you will get a similar response back with the JSON being structured like
@@ -50,16 +50,16 @@ Where the layout is described [here](#ip-data-structure)
 
 In the case of wanting to submit multiple IPs at once, the format looks either like this in the case of a JSON body request made using python's [request](http://docs.python-requests.org/en/master/) library
 ```python
-requests.get("https://api.oceanlord.me/ip/info", json={"addresses": ["127.0.0.1", "0.0.0.0"]})
+requests.get("http://localhost/ip/info", json={"addresses": ["127.0.0.1", "0.0.0.0"]})
 ```
 OR
 This in the case of using URL arguments
 ```python
-requests.get("https://api.oceanlord.me/ip/info", params={"addresses": "127.0.0.1 0.0.0.0"})
+requests.get("http://localhost/ip/info", params={"addresses": "127.0.0.1 0.0.0.0"})
 ```
 which is the same as
 ```python
-requests.get("https://api.oceanlord.me/ip/info?ip=127.0.0.1+0.0.0.0")
+requests.get("http://localhost/ip/info?ip=127.0.0.1+0.0.0.0")
 ```
 
 and you will get a similar response back with the JSON being structured like
@@ -121,15 +121,19 @@ The "last_updated" part of the JSON is the EPOCH time of when that data was last
 The "amount_checked" part of the JSON is simply a count (including that request's) of the amount of time that IP has been queried.
 
 
-# ip/stats Endpoint
+# stats Endpoint
 
 This GET based endpoint is based around getting statistics from the database.
 If you send a simple GET request to this endpoint you will get a JSON structured like
 ```json
-{"United Kingdom": 1,
-"United States": 1}
+{"US": {"country": "United States",
+           "lookups": "10",
+           "stored_ips": "10"},
+{"FR": {"country": "France",
+           "lookups": "10",
+           "stored_ips": "10"},
 ```
-The names are the ISO2 translated versions of what is stored in the database. For that reason, GB is United Kingdom and not the UK.
+The names are the ISO2 translated versions of what is stored in the database. For that reason, GB is the United Kingdom and not the UK, for example.
 
 If you use arguments in the URL such as 
 ```
@@ -137,7 +141,9 @@ ip/stats?country=US
 ```
 Then you will get returned a JSON structured like
 ```json
-{"United States": 180}
+{"US": {"country": "United States",
+           "lookups": "10",
+           "stored_ips": "10"}
 ```
 The name is the ISO2 translated equivalent of what you sent in the argument with the number of IPs that come from that IP stated after.
 You can also request multiple countries in one command using
