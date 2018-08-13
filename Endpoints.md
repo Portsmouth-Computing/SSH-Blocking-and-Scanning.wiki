@@ -100,7 +100,7 @@ Where the layout is described [here](#ip-data-structure)
 
 # ip data structure
 
-For "global", "link_local", "max_prefixlen", "multicast", "org", "private", "reserved", "reverse_pointer", "unspecified", and "version". Please refer to the ip_address [docs](https://docs.python.org/3/library/ipaddress.html#address-objects) where they are explained in detail. Note, "packed" is not included due to the large amount of bugs/issues it presented to the code with, in my opinion, little to no use to the end user when it can be generated on their end.
+For "global", "link_local", "max_prefixlen", "multicast", "org", "private", "reserved", "reverse_pointer", "unspecified", and "version". Please refer to the ip_address [docs](https://docs.python.org/3/library/ipaddress.html#address-objects) where they are explained in detail. Note, ["packed"](https://docs.python.org/3/library/ipaddress.html#ipaddress.IPv4Address.packed) is not included due to the large amount of bugs/issues it presented to the code with, in my opinion, little to no use to the end user when it can be generated on their end.
 
 The "country_code" part of the JSON is the 2 digit country code which follows the ISO2 standard which can be found described [here](https://www.nationsonline.org/oneworld/country_code_list.htm) or from the JSON I use found [here](http://country.io/names.json)
 
