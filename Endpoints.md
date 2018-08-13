@@ -137,7 +137,7 @@ The names are the ISO2 translated versions of what is stored in the database. Fo
 
 If you use arguments in the URL such as 
 ```
-ip/stats?country=US
+requests.get("http://localhost/ip/stats?country=US")
 ```
 Then you will get returned a JSON structured like
 ```json
@@ -148,11 +148,11 @@ Then you will get returned a JSON structured like
 The name is the ISO2 translated equivalent of what you sent in the argument with the number of IPs that come from that IP stated after.
 You can also request multiple countries in one command using
 ```
-ip/stats?country=US&country=FR
+requests.get("http://localhost/ip/stats?country=US&country=FR")
 ```
 or
 ```
-ip/stats?country=US+FR
+requests.get("http://localhost/ip/stats?country=US+FR")
 ```
 Which will return a JSON structured like
 ```json
