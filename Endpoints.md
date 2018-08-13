@@ -39,7 +39,8 @@ and you will get a similar response back with the JSON being structured like
     "country_code": "??",
     "region": "??",
     "org": "??"}
-}```
+}
+```
 
 Where the layout is described [here](#ip-data-structure)
 
