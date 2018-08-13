@@ -92,7 +92,7 @@ and you will get a similar response back with the JSON being structured like
                "region": "??",
                "reserved": false,
                "reverse_pointer": "1.0.0.127.in-addr.arpa",
-               "unspecified": False,
+               "unspecified": false,
                "version": 4}}
 ```
 
