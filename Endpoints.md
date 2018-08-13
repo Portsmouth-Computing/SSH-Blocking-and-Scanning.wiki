@@ -56,65 +56,62 @@ requests.get("https://api.oceanlord.me/ip/info", json={"addresses": ["127.0.0.1"
 OR
 This in the case of using URL arguments
 ```python
-requests.get("https://api.oceanlord.me/ip/info", params={"ip": "127.0.0.1"})
+requests.get("https://api.oceanlord.me/ip/info", params={"addresses": "127.0.0.1 0.0.0.0"})
 ```
 which is the same as
 ```python
-requests.get("https://api.oceanlord.me/ip/info?ip=127.0.0.1")
+requests.get("https://api.oceanlord.me/ip/info?ip=127.0.0.1+0.0.0.0")
 ```
 
 and you will get a similar response back with the JSON being structured like
 ```json
-{"127.0.0.1": 
-    {"global": false,
-    "loopback": false,
-    "max_prefixlen": 32,
-    "multicast": false,
-    "link_lokal": false,
-    "private": true,
-    "reserverd": false,
-    "reverse_pointer": "200.2.168.192.in-addr.arpa",
-    "unspecified": false,
-    "version": 4,
-    "city": "??",
-    "country": "??",
-    "country_code": "??",
-    "region": "??",
-    "org": "??"}
-}
-```
-
-Where the layout is described [here](#ip-data-structure)
-
-
-
-# ip/list Endpoint
-
-This is an API route that is designed to take a GET request from the user in a JSON request that contains a list structured like
-```json
-{"ip_list": ["127.0.0.1", "0.0.0.0"]}
-```
-and you will get a similar response back with the JSON being structured like
-```json
-{"ip_list": [
-    {"ip": "127.0.0.1",
-    "country": "??",
-    "last_updated": 0,
-    "amount_checked": 0},
-
-    {"ip": "0.0.0.0", 
-    "country": "??",
-    "last_updated": 0,
-    "amount_checked": 0}
-]
+{'0.0.0.0': {'city': '??',
+             'country': '??',
+             'country_code': '??',
+             'global': False,
+             'link_local': False,
+             'loopback': False,
+             'max_prefixlen': 32,
+             'multicast': False,
+             'org': '??',
+             'private': True,
+             'region': '??',
+             'reserved': False,
+             'reverse_pointer': '0.0.0.0.in-addr.arpa',
+             'unspecified': True,
+             'version': 4},
+ '127.0.0.1': {'city': '??',
+               'country': '??',
+               'country_code': '??',
+               'global': False,
+               'link_local': False,
+               'loopback': True,
+               'max_prefixlen': 32,
+               'multicast': False,
+               'org': '??',
+               'private': True,
+               'region': '??',
+               'reserved': False,
+               'reverse_pointer': '1.0.0.127.in-addr.arpa',
+               'unspecified': False,
+               'version': 4}}
 ```
 
 Where the layout is described [here](#ip-data-structure)
 
 # ip data structure
-The "ip" part of the JSON is going to be the IP that you submitted in the GET request
 
-The "country" part of the JSON is the 2 digit country code which follows the ISO2 standard which can be found described [here](https://www.nationsonline.org/oneworld/country_code_list.htm) or from the JSON I use found [here](http://country.io/names.json)
+For "global", "link_local", "max_prefixlen", "multicast", "org", "private", "reserved", "reverse_pointer", "unspecified", and "version". Please refer to the ip_address [docs](https://docs.python.org/3/library/ipaddress.html#address-objects) where they are explained in detail. Note, "packed" is not included due to the large amount of bugs/issues it presented to the code with, in my opinion, little to no use to the end user when it can be generated on their end.
+
+The "country_code" part of the JSON is the 2 digit country code which follows the ISO2 standard which can be found described [here](https://www.nationsonline.org/oneworld/country_code_list.htm) or from the JSON I use found [here](http://country.io/names.json)
+
+The "country" part of the JSON is the real world equivalent to the "country_code" described above which uses the JSON table [here](http://country.io/names.json) to convert it back and forth.
+
+The "city" part of the JSON is the real world city that we think of where the IP address is located.
+
+The "region" part of the JSON is the real world region of where we think that the IP address is located.
+
+The "org" part of the JSON is what who is believed to own that IP address.
 
 The "last_updated" part of the JSON is the EPOCH time of when that data was last updated on the server. This is updated on the server when a request is made for that data and the last updated time is greater than 2628288 aka 
 
