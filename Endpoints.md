@@ -1,7 +1,6 @@
 # Endpoint list
 
 * [ip/single route](#ipsingle-route)
-* [ip/list route](#iplist-endpoint)
 * [ip/stats route](#ipstats-endpoint)
 * [ip data structure](#ip-data-structure)
 
@@ -65,36 +64,36 @@ requests.get("https://api.oceanlord.me/ip/info?ip=127.0.0.1+0.0.0.0")
 
 and you will get a similar response back with the JSON being structured like
 ```json
-{'0.0.0.0': {'city': '??',
-             'country': '??',
-             'country_code': '??',
-             'global': False,
-             'link_local': False,
-             'loopback': False,
-             'max_prefixlen': 32,
-             'multicast': False,
-             'org': '??',
-             'private': True,
-             'region': '??',
-             'reserved': False,
-             'reverse_pointer': '0.0.0.0.in-addr.arpa',
-             'unspecified': True,
-             'version': 4},
- '127.0.0.1': {'city': '??',
-               'country': '??',
-               'country_code': '??',
-               'global': False,
-               'link_local': False,
-               'loopback': True,
-               'max_prefixlen': 32,
-               'multicast': False,
-               'org': '??',
-               'private': True,
-               'region': '??',
-               'reserved': False,
-               'reverse_pointer': '1.0.0.127.in-addr.arpa',
-               'unspecified': False,
-               'version': 4}}
+{"0.0.0.0": {"city": "??",
+             "country": "??",
+             "country_code": "??",
+             "global": false,
+             "link_local": false,
+             "loopback": false,
+             "max_prefixlen": 32,
+             "multicast": false,
+             "org": "??",
+             "private": true,
+             "region": "??",
+             "reserved": false,
+             "reverse_pointer": "0.0.0.0.in-addr.arpa",
+             "unspecified": true,
+             "version": 4},
+ "127.0.0.1": {'city": "??",
+               "country": "??",
+               "country_code": "??",
+               "global": false,
+               "link_local": false,
+               "loopback": true,
+               "max_prefixlen": 32,
+               "multicast": false,
+               "org": "??",
+               "private": true,
+               "region": "??",
+               "reserved": false,
+               "reverse_pointer": "1.0.0.127.in-addr.arpa",
+               "unspecified": False,
+               "version": 4}}
 ```
 
 Where the layout is described [here](#ip-data-structure)
