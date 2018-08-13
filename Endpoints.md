@@ -7,6 +7,9 @@
 
 # ip/info route
 This is an API route that is designed to take a GET request from the user in a JSON request structured that only contains either a single IP or multiple IPs in a list.
+
+## Single Request
+
 In the case of a single IP address the format looks either like this in the case of a JSON body request made using python's [request](http://docs.python-requests.org/en/master/) library
 ```python
 requests.get("https://api.oceanlord.me/ip/info", json={"ip": "127.0.0.1"})
@@ -43,6 +46,47 @@ and you will get a similar response back with the JSON being structured like
 ```
 
 Where the layout is described [here](#ip-data-structure)
+
+## Multiple Requests
+
+In the case of wanting to submit multiple IPs at once, the format looks either like this in the case of a JSON body request made using python's [request](http://docs.python-requests.org/en/master/) library
+```python
+requests.get("https://api.oceanlord.me/ip/info", json={"addresses": ["127.0.0.1", "0.0.0.0"]})
+```
+OR
+This in the case of using URL arguments
+```python
+requests.get("https://api.oceanlord.me/ip/info", params={"ip": "127.0.0.1"})
+```
+which is the same as
+```python
+requests.get("https://api.oceanlord.me/ip/info?ip=127.0.0.1")
+```
+
+and you will get a similar response back with the JSON being structured like
+```json
+{"127.0.0.1": 
+    {"global": false,
+    "loopback": false,
+    "max_prefixlen": 32,
+    "multicast": false,
+    "link_lokal": false,
+    "private": true,
+    "reserverd": false,
+    "reverse_pointer": "200.2.168.192.in-addr.arpa",
+    "unspecified": false,
+    "version": 4,
+    "city": "??",
+    "country": "??",
+    "country_code": "??",
+    "region": "??",
+    "org": "??"}
+}
+```
+
+Where the layout is described [here](#ip-data-structure)
+
+
 
 # ip/list Endpoint
 
