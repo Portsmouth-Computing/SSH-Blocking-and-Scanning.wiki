@@ -24,21 +24,21 @@ requests.get("https://api.oceanlord.me/ip/info?ip=127.0.0.1")
 and you will get a similar response back with the JSON being structured like
 ```json
 {"127.0.0.1": 
-    {"global": False,
-    'loopback': False,
-    'max_prefixlen': 32,
-    'multicast': False,
-    'link_lokal': False,
-    'private': True,
-    'reserverd': False,
-    'reverse_pointer': '200.2.168.192.in-addr.arpa',
-    'unspecified': False,
-    'version': 4,
-    'city': '??',
-    'country': '??',
-    'country_code': '??',
-    'region': '??',
-    'org': '??'}
+    {"global": false,
+    "loopback": false,
+    "max_prefixlen": 32,
+    "multicast": false,
+    "link_lokal": false,
+    "private": true,
+    "reserverd": false,
+    "reverse_pointer": "200.2.168.192.in-addr.arpa",
+    "unspecified": false,
+    "version": 4,
+    "city": "??",
+    "country": "??",
+    "country_code": "??",
+    "region": "??",
+    "org": "??"}
 }```
 
 Where the layout is described [here](#ip-data-structure)
